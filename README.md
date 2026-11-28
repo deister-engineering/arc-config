@@ -10,6 +10,8 @@ kubectl version --client
 # 3.x
 helm version
 
+# A GitHub personal access token (classic) with read:packages for the ARC charts
+
 # A GitHub App or the ability to create one, installed on the account or org where you plan on installing the runners to
 ```
 
@@ -48,9 +50,11 @@ The three values you need:
 - Installation ID: install the app first (Install App in the left sidebar, choose the account/org, and select the repos or all repos). After installing, the ID is the number at the end of the URL: github.com/settings/installations/<ID> for a personal account, or github.com/organizations/<org>/settings/installations/<ID> for an org.
 
 ### Step 4
+Set `HELM_TOKEN` to your GitHub token and `GHCR_USERNAME` to the username that owns it. The token is used only to authenticate Helm to GHCR; it is separate from the GitHub App credentials below. Avoid putting the token directly in a shell command or committing it to a file.
+
 Run the following command:
 ```bash
-APP_ID=<your_app_id> INSTALLATION_ID=<your_installation_id> PEM_PATH=<path_to_your_private_key> ./bootstrap.sh
+GHCR_USERNAME=<your_github_username> APP_ID=<your_app_id> INSTALLATION_ID=<your_installation_id> PEM_PATH=<path_to_your_private_key> ./bootstrap.sh
 ```
 Optionally, but highly recommended: Set `CHART_VERSION` in the command above to pin to a version found [here.](https://github.com/actions/actions-runner-controller/pkgs/container/actions-runner-controller-charts%2Fgha-runner-scale-set)
 
